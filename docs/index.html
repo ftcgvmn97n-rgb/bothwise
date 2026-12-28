@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The page can load only its own files and can talk only to the two services. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src https://api.openai.com https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1b20" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Ask once. OpenAI and Claude both answer, read each other's work, then give you one combined answer.">
+<meta name="apple-mobile-web-app-title" content="Bothwise">
+<title>Bothwise</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<noscript>Bothwise needs JavaScript turned on.</noscript>
+
+<nav id="sidebar" aria-label="Chats">
+  <div class="row">
+    <input id="search" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
+    <button id="close-menu" class="icon" aria-label="Close menu">✕</button>
+  </div>
+  <ul id="chats"></ul>
+  <button id="accounts" class="wide"></button>
+</nav>
+<div id="shade"></div>
+
+<div id="main">
+  <header>
+    <button id="open-menu" class="icon" aria-label="Chats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+    <h1 id="title"></h1>
+    <span id="chat-actions">
+      <button id="rename" class="quiet">Rename</button>
+      <button id="export" class="quiet">Export</button>
+      <button id="delete" class="quiet">Delete</button>
+    </span>
+    <button id="new-chat" class="quiet strong">New chat</button>
+  </header>
+
+  <p id="notice" role="alert" hidden><span></span> <button class="icon" aria-label="Dismiss">✕</button></p>
+  <main id="scroll" tabindex="-1"><div id="content"></div></main>
+  <p id="status" class="unseen" role="status"></p>
+
+  <footer>
+    <div id="composer">
+      <textarea id="draft" rows="1" aria-label="Your question"></textarea>
+      <button id="send" class="primary">Send</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+    <div id="options">
+      <div id="who" role="radiogroup" aria-label="Who to ask">
+        <label><input type="radio" name="who" value="both"><span>Both</span></label>
+        <label><input type="radio" name="who" value="openai"><span>OpenAI</span></label>
+        <label><input type="radio" name="who" value="claude"><span>Claude</span></label>
+      </div>
+      <label class="check"><input type="checkbox" id="crossCheck"> Let them discuss</label>
+      <label class="check"><input type="checkbox" id="combine"> One combined answer</label>
+    </div>
+    <p id="note"></p>
+  </footer>
+</div>
+
+<dialog id="connect" aria-labelledby="connect-title">
+  <div class="row"><h2 id="connect-title">Connect your accounts</h2><button id="close-connect" class="icon" aria-label="Close">✕</button></div>
+  <p>Bothwise uses your own accounts. You connect one with an <b>API key</b>, a private code you create on the company’s website.</p>
+  <p class="callout"><b>This costs money.</b> Each company bills you directly for what you use. A ChatGPT or Claude subscription doesn’t cover it. Set a spending limit on their website before you start.</p>
+  <div id="cards"></div>
+  <label class="check"><input type="checkbox" id="remember"> Remember my keys on this device</label>
+  <p id="remember-note" class="small"></p>
+  <label class="field">Combined answer written by <select id="writer"></select></label>
+  <p class="small">Your keys go only to the company they belong to. Bothwise has no server and never sees them. Only connect on a device you trust.</p>
+  <button id="done" class="primary">Done</button>
+</dialog>
+</body>
+</html>

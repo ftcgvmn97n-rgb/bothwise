@@ -1,0 +1,138 @@
+[
+ {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "title": "Paint or wallpaper for a small room?",
+  "turns": [
+   {
+    "id": "a45bebc4-a7a1-4770-9eea-5c601f81b4d0",
+    "date": 0,
+    "message": "Should I paint or wallpaper a small, dark bedroom? I rent.",
+    "asked": [
+     "openai",
+     "claude"
+    ],
+    "crossCheck": true,
+    "combine": true,
+    "answers": {
+     "openai": {
+      "ok": true,
+      "text": "**Paint it**, if your landlord agrees. A light, warm white reflects the most light and costs little.\n\n1. Ask for permission in writing\n2. Test two shades on the darkest wall\n3. Use a washable matt finish"
+     },
+     "claude": {
+      "ok": true,
+      "text": "**Consider peel-and-stick wallpaper** on one wall. It comes off when you leave, so it suits renting.\n\n- Test a small patch first\n- Pick a pale, small pattern\n- Keep the other walls as they are"
+     }
+    },
+    "reviews": {
+     "openai": {
+      "ok": true,
+      "text": "Good point about renting. Removable wallpaper is safer if the landlord says no. I would still avoid it on freshly painted or textured walls."
+     },
+     "claude": {
+      "ok": true,
+      "text": "Paint does more for a dark room than one papered wall. I agree it’s the better choice when the landlord allows it."
+     }
+    },
+    "final": {
+     "ok": true,
+     "text": "**Paint the room a light, warm white if your landlord says yes in writing.** It brightens a dark room more than wallpaper does and costs less.\n\nIf the answer is no, put pale peel-and-stick wallpaper on one wall instead.\n\n| | Paint | Peel-and-stick |\n|---|---|---|\n| Brightens the room | Most | A little |\n| Needs permission | Yes | Often, so ask |\n| When you move out | May need repainting | Peels off |\n\n**Before you start:** test two paint shades on the darkest wall, or stick up a small patch of wallpaper for a few days."
+    },
+    "stage": "done"
+   }
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000002",
+  "title": "Rename a folder of photos",
+  "turns": [
+   {
+    "id": "00a59b8e-443b-480e-8297-941a20cdd61d",
+    "date": 0,
+    "message": "Write a short Python script that numbers the photos in a folder, oldest first.",
+    "asked": [
+     "openai",
+     "claude"
+    ],
+    "crossCheck": true,
+    "combine": false,
+    "answers": {
+     "openai": {
+      "ok": true,
+      "text": "This sorts by the date each file was last changed:\n\n```python\nfrom pathlib import Path\n\nfolder = Path(\"photos\")\nphotos = sorted(folder.glob(\"*.jpg\"), key=lambda p: p.stat().st_mtime)\n\nfor n, photo in enumerate(photos, start=1):\n    photo.rename(folder / f\"{n:03}.jpg\")\n```\n\nTry it on a **copy** of the folder first."
+     },
+     "claude": {
+      "ok": true,
+      "text": "Here’s a version that shows the plan before changing anything:\n\n```python\nfrom pathlib import Path\n\nphotos = sorted(Path(\"photos\").glob(\"*.jpg\"),\n                key=lambda p: p.stat().st_mtime)\n\nfor n, p in enumerate(photos, 1):\n    print(p.name, \"->\", f\"trip-{n:03}.jpg\")\n```\n\nSwap `print` for `p.rename(...)` once the list looks right."
+     }
+    },
+    "reviews": {
+     "openai": {
+      "ok": true,
+      "text": "Showing the plan first is safer than my version. Mine could also fail if a file called `001.jpg` already exists."
+     },
+     "claude": {
+      "ok": true,
+      "text": "Both versions sort by the date the file changed, which may differ from the date the photo was taken."
+     }
+    },
+    "final": null,
+    "stage": "done"
+   }
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000003",
+  "title": "Explain compound interest",
+  "turns": [
+   {
+    "id": "d178acdb-0724-4ffb-9da3-1acba4d4caf6",
+    "date": 0,
+    "message": "Explain compound interest simply.",
+    "asked": [
+     "claude"
+    ],
+    "crossCheck": false,
+    "combine": false,
+    "answers": {
+     "claude": {
+      "ok": true,
+      "text": "It’s interest on your interest. Put 100 in at 10% a year: after one year you have 110, after two you have 121."
+     }
+    },
+    "reviews": {},
+    "final": null,
+    "stage": "done"
+   }
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000004",
+  "title": "Weekend in Lisbon with kids",
+  "turns": [
+   {
+    "id": "1b19f609-5902-4c8a-8618-79c7d9774bc5",
+    "date": 0,
+    "message": "Plan a relaxed weekend in Lisbon with two kids.",
+    "asked": [
+     "openai",
+     "claude"
+    ],
+    "crossCheck": false,
+    "combine": false,
+    "answers": {
+     "openai": {
+      "ok": true,
+      "text": "Day 1: the aquarium, then the cable car."
+     },
+     "claude": {
+      "ok": true,
+      "text": "Keep each day to one big thing and one park."
+     }
+    },
+    "reviews": {},
+    "final": null,
+    "stage": "done"
+   }
+  ]
+ }
+]
